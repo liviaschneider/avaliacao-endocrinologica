@@ -6,16 +6,19 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Avaliação Endocrinológica</title>
 <meta name="claude:search" content="Calculadora clínica de endocrinologia pediátrica para uso em consulta. Calcula escore Z e percentil de peso, estatura, IMC, perímetro cefálico, pressão arterial, alvo estatural, velocidade de crescimento, idade óssea, proporções corporais, volume testicular e comprimento peniano, e gera um resumo para copiar no prontuário e uma folha em linguagem simples para entregar à família. Formulário em duas colunas com cartões de resultado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f5f6f4; --card:#ffffff; --ink:#1d2a2a; --muted:#5f6d6c; --line:#dfe4e2;
-    --accent:#1f6f6a; --accent-soft:#e6f1ef;
+    --bg:#FEF7E9; --card:#ffffff; --ink:#2f3a35; --muted:#66756d; --line:#ECE2D3;
+    --accent:#5C7767; --accent-soft:#E7EEE9; --sand:#E5C7AB; --caramel:#D09E56; --sage:#A1B6A8;
     --ok:#2e7d4f; --ok-bg:#e8f4ec; --warn:#9a6b00; --warn-bg:#fdf3dc; --alert:#b4472b; --alert-bg:#fbe9e4; --sev:#8e1b2b; --sev-bg:#f6dde1;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  header{padding:18px 28px;border-bottom:1px solid var(--line);background:var(--card);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-  header h1{font-size:19px;margin:0;font-weight:650;letter-spacing:-.01em}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{padding:14px 0;border-bottom:3px solid var(--sand);background:var(--card)}
+  header .hwrap{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:18px}
+  header h1{font-size:21px;margin:0;font-weight:600;letter-spacing:-.01em;color:var(--accent)}
   header span{color:var(--muted);font-size:13px}
   main{display:grid;grid-template-columns:340px 1fr;gap:20px;padding:20px 28px;max-width:1280px;margin:0 auto}
   @media (max-width:900px){main{grid-template-columns:1fr}}
@@ -48,13 +51,13 @@
   .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600}
   .p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
   .p-alert{background:var(--alert-bg);color:var(--alert)} .p-sev{background:var(--sev-bg);color:var(--sev)}
-  .live{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--hl-bg,#f1f5f3);font-size:14px;line-height:1.45}
+  .live{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--hl-bg,#EEF3EF);font-size:14px;line-height:1.45}
   .live:empty{display:none} .live .bmi{font-size:17px} .live .bmi b{font-size:20px} .live .obs{margin-top:6px;color:var(--muted);font-size:13px}
   .p-neutral{background:#eef0ef;color:var(--muted)}
   .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
   .kv div{background:var(--bg);border-radius:8px;padding:10px 12px}
   .kv b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
-  .rem{border-left:4px solid var(--accent,#1f6f68)}
+  .rem{border-left:4px solid var(--caramel)}
   .rem h3{font-size:13px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .rem .big2{font-size:22px;font-weight:700}
   .tgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:start}
@@ -81,8 +84,9 @@
   footer ol{padding-left:18px}
   .err{color:var(--alert);font-size:12.5px;margin-top:4px}
   header img.logo{height:54px;width:auto;display:block}
-  header{align-items:center;flex-wrap:nowrap} header .ttl{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;border-left:1px solid var(--line);padding-left:16px}
-  @media (max-width:700px){header{flex-wrap:wrap} header .ttl{border:0;padding:0}}
+  header .ttl{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;border-left:1px solid var(--line);padding-left:16px}
+  @media (max-width:700px){header .hwrap{flex-wrap:wrap;padding:0 16px} header .ttl{border:0;padding:0;flex-basis:100%} header .ttl span{display:none} header img.logo{height:44px}}
+  main > section{min-width:0} @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:16px} #out .card{overflow-x:auto}}
   .pp{border:1px solid #d9e2dc;border-radius:10px;padding:22px 26px;background:#fff;color:#2f3a35;font-size:14.5px}
   .pp .pphead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #E5C7AB;padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
   .pp .pphead img{height:62px;width:auto}
@@ -102,6 +106,10 @@
   body.pp-print .pp .edrow:has(.ed:empty){display:none}
   .inp{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);outline:none;white-space:nowrap;overflow:hidden}
   .inp:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)} .inp:empty::before{content:attr(data-ph);color:#9aa8a0}
+  .row{align-items:end}
+  #synRow:has(#synRefWrap[style*="none"]){grid-template-columns:1fr}
+  .card{box-shadow:0 1px 2px rgba(92,119,103,.06)}
+  .btn{border-color:var(--sand)} .btn:hover{background:#FBF5EC} .btn.primary:hover{background:#4e675a}
   .ppcharts h4{margin-top:18px} .gchart{width:100%;height:auto;display:block;margin:4px 0 10px}
   .ppcharts .ccap{font-size:12px;color:#6c7a72;margin:0 0 6px}
   @media print{ .ppcharts{break-before:page} .gchart{max-height:82mm} .ppcharts .cwrap{break-inside:avoid} }
@@ -113,11 +121,11 @@
 </style>
 </head>
 <body>
-<header>
+<header><div class="hwrap">
   <img class="logo" id="hdrLogo" alt="Dra. Lívia Schneider · Endocrinologia Pediátrica">
   <div class="ttl"><h1>Avaliação Endocrinológica</h1>
   <span>OMS 2006/2007 · Perímetro cefálico · PIG (Intergrowth/Fenton) · Alvo estatural (Tanner) · Bayley-Pinneau · Estatura sentada/estatura · PA: SBP 2019 (Flynn 2017) · funciona offline</span></div>
-</header>
+</div></header>
 <main>
   <section>
     <div class="card">
@@ -126,7 +134,7 @@
       <div class="seg" id="sex"><button data-v="1">Masculino</button><button data-v="2">Feminino</button></div>
       <label>Nome da criança <span class="small muted">· opcional, vai para o resumo dos pais; não é salvo</span></label>
       <div id="pname" class="inp" contenteditable="true" role="textbox" aria-label="Nome da criança" data-ph="Nome para a folha dos pais"></div>
-      <div class="row">
+      <div class="row" id="synRow">
         <div><label for="syn">Síndrome</label><select id="syn"><option value="">Nenhuma (só OMS)</option></select></div>
         <div id="synRefWrap" style="display:none"><label for="synRef">Curva de referência</label><select id="synRef"></select></div>
       </div>
